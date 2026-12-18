@@ -23,23 +23,11 @@ const branches = ref([
   },
   {
     id: 5,
-    name: "Buôn Ma Thuộc",
+    name: "Lê Đình Cẩn",
   },
   {
     id: 6,
-    name: "Lê Quang Định",
-  },
-  {
-    id: 7,
-    name: "Đoàn Hồng Phước",
-  },
-  {
-    id: 8,
     name: "Lê Văn Thọ",
-  },
-  {
-    id: 9,
-    name: "Nguyễn Thị Định",
   },
 ]);
 const keyword = ref("");
@@ -88,7 +76,7 @@ function filterBranch(value) {
 <template>
   <div class="px-5 pb-8 pt-8 flex flex-col items-start bg-primary">
     <section class="mb-6">
-      <h2 class="text-left text-sm font-bold text-slate-500">Select Branch</h2>
+      <h2 class="text-left text-sm font-bold text-slate-500">Chọn chi nhánh</h2>
 
       <p class="mt-2 text-sm text-slate-500">
         Choose a branch to continue scanning products.
