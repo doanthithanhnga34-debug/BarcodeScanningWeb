@@ -13,7 +13,7 @@
           class="inline-flex items-center gap-2 h-[28px] mt-2 ml-3 p-4 glass-card rounded-lg mb-3 shadow-2xs"
         >
           <i class="pi pi-shop text-color"></i>
-          <span>Branch {{ selectedBranch }}</span>
+          <span>Cửa hàng {{ selectedBranch }}</span>
         </div>
       </div>
 
@@ -33,9 +33,9 @@
               />
             </div>
 
-            <h2 class="!text-white">Scan Barcode</h2>
+            <h2 class="!text-white">Scan mã hàng</h2>
             <p class="text-white max-w-[220px]">
-              Scan product barcodes to record expiry dates
+              Scan mã hàng để lưu hạn sử dụng
             </p>
           </div>
           <button class="absolute bottom-4 right-4">
@@ -59,8 +59,8 @@
               />
             </div>
 
-            <h2>List Products</h2>
-            <p class="max-w-[220px]">Select products from the inventory list</p>
+            <h2>Danh sách sản phẩm</h2>
+            <p class="max-w-[220px]">Chọn mã hàng để lưu hạn sử dụng</p>
           </div>
           <button class="absolute bottom-4 right-4 bg-[#e7e7f1] rounded-full">
             <i class="pi pi-arrow-right text-color p-3 border-none"></i>

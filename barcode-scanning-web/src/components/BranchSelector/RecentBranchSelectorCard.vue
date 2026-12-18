@@ -1,11 +1,11 @@
 <template>
   <div v-if="recentBranches.length" class="w-full mb-8">
     <div class="mb-3 flex items-center justify-between">
-      <p class="text-sm font-bold text-slate-500">Recently Visited</p>
+      <p class="text-sm font-bold text-slate-500">Gần đây</p>
       <span
         class="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600"
       >
-        Last used
+        Mới sử dụng
       </span>
     </div>
 

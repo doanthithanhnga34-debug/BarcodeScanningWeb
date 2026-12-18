@@ -3,7 +3,7 @@
   <div class="w-full">
     <div class="mb-3">
       <p class="text-left text-sm font-bold text-slate-500">
-        All Branches
+        Tất cả cửa hàng
         <span class="text-slate-400"> ({{ totalBranches}}) </span>
       </p>
     </div>

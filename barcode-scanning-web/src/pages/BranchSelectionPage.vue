@@ -76,10 +76,10 @@ function filterBranch(value) {
 <template>
   <div class="px-5 pb-8 pt-8 flex flex-col items-start bg-primary">
     <section class="mb-6">
-      <h2 class="text-left text-sm font-bold text-slate-500">Chọn chi nhánh</h2>
+      <h2 class="text-left text-sm font-bold text-slate-500">Chọn cửa hàng</h2>
 
       <p class="mt-2 text-sm text-slate-500">
-        Choose a branch to continue scanning products.
+        Cửa hàng bà làm là cửa hàng gì ???
       </p>
     </section>
     <!-- Search -->

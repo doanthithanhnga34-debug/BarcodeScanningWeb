@@ -12,7 +12,7 @@
         </div>
       <div>
               <p class="text-sm md:text-base  font-semibold text-slate-800 truncate">TTeobokki</p>
-              <p class="text-xs text-slate-400">Branch Management</p>
+              <p class="text-xs text-slate-400">Quản lý cửa hàng</p>
             </div>
             <button class="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500  hover:bg-slate-200 transition">
             <i class="pi pi-cog text-base md:text-lg"></i>

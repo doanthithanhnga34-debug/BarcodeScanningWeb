@@ -118,7 +118,7 @@ const closeExpiryForm = () => {
 
     <div class="flex min-h-0 flex-1 flex-col px-4 pt-6">
       <div class="shrink-0 px-4 pb-3">
-        <Search @search="handleSearch" placeholder="Search product..." />
+        <Search @search="handleSearch" placeholder="Tìm kiếm tên hoặc 5 số cuối mã sp" />
       </div>
      <div class="min-h-0 flex-1">
         <ProductList
