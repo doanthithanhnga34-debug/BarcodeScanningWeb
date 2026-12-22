@@ -38,6 +38,19 @@
             {{ barcode }}
           </div>
         </div>
+        <div class="mt-6 flex flex-col gap-2">
+          <p
+            class="mb-2 text-left tracking-wide text-xs font-bold text-gray-400"
+          >
+            Dòng đời
+          </p>
+
+          <div
+            class="sm:text-base break-all rounded-2xl text-sm bg-violet-50 p-4 text-color font-bold"
+          >
+            {{ lifecycle }} ngày
+          </div>
+        </div>
         <!-- expiry -->
         <div class="mt-6 flex flex-col gap-2">
           <p
@@ -91,6 +104,7 @@ const toast = useToast();
 const props = defineProps({
   barcode: String,
   productName: String,
+   lifecycle: { type: Number, default: 0 },
 });
 const emit = defineEmits(["close", "save", "scan-again"]);
 

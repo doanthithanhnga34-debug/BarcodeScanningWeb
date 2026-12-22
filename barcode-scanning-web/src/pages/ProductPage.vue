@@ -131,6 +131,7 @@ const closeExpiryForm = () => {
       v-if="isShowExpiryForm && selectedProduct"
       :barcode="selectedProduct.barcode"
       :productName="selectedProduct.name"
+      :lifecycle="selectedProduct.lifecycle"
       @close="closeExpiryForm"
     />
   </div>

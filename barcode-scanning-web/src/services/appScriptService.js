@@ -1,5 +1,7 @@
-const PRODUCT_API_URL = "https://script.google.com/macros/s/AKfycbyQkD_zd3vZx8s0PdSFrfPEdED8YMwawqhnc-WCcssR6thRuLeD6ip7Ukx9uZ-_JY8evA/exec";
+const PRODUCT_API_URL = "https://script.google.com/macros/s/AKfycbxuXgOZFwdB0oQT3Up1VBKvPrNwee4ncXQnYKf5aI4Ki926Ee5-ictS_7VBThfK4aeZ4Q/exec";
 
+
+// const PRODUCT_API_URL='https://script.google.com/macros/s/AKfycbxij2sHfxPRs4vU1LsFyLTkpvh7E7tpReftpsfzZ9NN/dev'
 export async function findProductById(barcode,branch) {
   const url = `${PRODUCT_API_URL}?action=findProduct&barcode=${barcode}&branch=${encodeURIComponent(branch)}`;
 
@@ -10,6 +12,7 @@ export async function findProductById(barcode,branch) {
 
   return {
     name: data.name,
+     lifecycle: Number(data.lifecycle) || 0,
   };
 }
 
