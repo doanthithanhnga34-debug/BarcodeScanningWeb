@@ -11,12 +11,12 @@
           <div class="h-1.5 w-16 rounded-full bg-gray-300"></div>
         </div>
         <!-- title -->
-        <h2 class="text-center text-xl font-bold sm:text-2xl">Product Info</h2>
+        <h2 class="text-center text-xl font-bold sm:text-2xl">Thông tin</h2>
         <div class="mt-6 flex flex-col gap-2">
           <p
             class="mb-2 text-left text-xs font-bold tracking-wide text-gray-400 text-ellipsis"
           >
-            Product Name
+            Tên sản phẩm
           </p>
 
           <div
@@ -29,7 +29,7 @@
           <p
             class="mb-2 text-left tracking-wide text-xs font-bold text-gray-400"
           >
-            Barcode
+            Mã sản phẩm
           </p>
 
           <div
@@ -43,15 +43,15 @@
           <p
             class="mb-2 text-left text-xs font-bold tracking-wide text-gray-400"
           >
-            Expiry Date
+            Hạn sử dụng
           </p>
 
           <InputMask
             v-model="expiryDate"
             mask="99/99/9999"
-            placeholder="DD/MM/YYYY"
+            placeholder="ngày/tháng/năm"
             inputmode="numeric"
-            class="expiry-input w-full"
+            class="expiry-input w-full !bg-white"
             required
           />
           <p v-if="errorMessage" class="mt-2 text-center text-sm text-red-500">
@@ -64,7 +64,7 @@
           @click="handleSave"
           :disabled="isSaving"
         >
-          {{ isSaving ? "Saving..." : "Save" }}
+          {{ isSaving ? "Đang lưu..." : "Lưu" }}
           <i v-if="isSaving" class="pi pi-spin pi-spinner"></i>
         </button>
 
@@ -73,7 +73,7 @@
           @click="scanAgainBarcode"
           class="mt-4 w-full rounded-2xl border border-gray-200 py-4 font-bold text-color transition active:scale-[0.98]"
         >
-          Scan Again
+          Scan tiếp
         </button>
       </div>
     </div>

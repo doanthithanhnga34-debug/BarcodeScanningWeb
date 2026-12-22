@@ -1,5 +1,10 @@
 const PRODUCT_CACHE_PREFIX = "product_cache_";
 const CACHE_TTL = 1000*60*10;
+export const PRODUCT_CACHE_CONFIG = {
+  staleTime: 10 * 60 * 1000,
+  maxAge: 24 * 60 * 60 * 1000,
+};
+
 
 export function getProductCache(branchName){
     try{

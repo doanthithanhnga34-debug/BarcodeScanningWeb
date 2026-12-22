@@ -83,7 +83,7 @@ function filterBranch(value) {
       </p>
     </section>
     <!-- Search -->
-    <Search @search="filterBranch" placeholder="Search branch..."/>
+    <Search @search="filterBranch" placeholder="Tìm kiếm cửa hàng..."/>
     <!-- Branch Selector List -->
     <BranchSelectorList :branches="filteredBranches" :total-branches="branches.length" />
   </div>
