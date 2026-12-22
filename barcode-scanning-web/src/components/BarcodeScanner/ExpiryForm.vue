@@ -141,7 +141,7 @@ const remainPercent = computed(() => {
 });
 
 const needStockQty = computed(
-  () => remainPercent.value !== null && remainPercent.value < 50
+  () => remainPercent.value !== null && remainPercent.value < 30
 );
 
 const selectedBranch = computed(() => sessionStorage.getItem("selectedBranch"));
