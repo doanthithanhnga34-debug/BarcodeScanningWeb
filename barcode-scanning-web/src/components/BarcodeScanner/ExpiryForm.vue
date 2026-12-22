@@ -51,7 +51,7 @@
             mask="99/99/9999"
             placeholder="ngày/tháng/năm"
             inputmode="numeric"
-            class="expiry-input w-full !bg-white"
+            class="expiry-input w-full !bg-white !text-black"
             required
           />
           <p v-if="errorMessage" class="mt-2 text-center text-sm text-red-500">
