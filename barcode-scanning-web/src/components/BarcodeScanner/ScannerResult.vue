@@ -79,6 +79,7 @@ const productImage = computed(() => {
     props.product?.image || "https://img.icons8.com/forma-thin/48/product.png"
   );
 });
+const lifecycle = computed(() => Number(props.product?.lifecycle) || 0);
 
 const isShowExpiryForm = ref(false);
 
