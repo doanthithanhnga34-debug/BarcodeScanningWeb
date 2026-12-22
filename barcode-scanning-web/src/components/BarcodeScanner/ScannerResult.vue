@@ -32,6 +32,7 @@
       v-if="isShowExpiryForm"
       :barcode="barcode"
       :productName="productName"
+       :lifecycle="lifecycle"
       @close="isShowExpiryForm = false"
       @save="handleSave"
       @scan-again="handleScanAgain"
