@@ -116,19 +116,18 @@ const errorMessage = ref("");
 
 function validateDate(value) {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value || "");
-  if (!match) return "Invalid format";
+  if (!match) return "Nhập đủ ngày/tháng/năm, ví dụ 05/03/2027";
 
   const day = Number(match[1]);
   const month = Number(match[2]);
   const year = Number(match[3]);
 
-  if (month < 1 || month > 12) return "Invalid month";
-  if (day < 1 || day > new Date(year, month, 0).getDate()) return "Invalid day";
+  if (month < 1 || month > 12) return "Tháng phải từ 01 đến 12";
+  if (day < 1 || day > new Date(year, month, 0).getDate()) return "Ngày này không tồn tại trong tháng";
 
   return "";
 }
 
-// Tự tính lại mỗi khi hạn sử dụng thay đổi
 const remainPercent = computed(() => {
   const lifecycle = Number(props.lifecycle);
   if (validateDate(expiryDate.value) || !lifecycle) return null;
