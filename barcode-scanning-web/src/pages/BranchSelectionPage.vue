@@ -79,7 +79,7 @@ function filterBranch(value) {
       <h2 class="text-left text-sm font-bold text-slate-500">Chọn cửa hàng</h2>
 
       <p class="mt-2 text-sm text-slate-500">
-        Cửa hàng bà làm là cửa hàng gì ???
+        <!-- Cửa hàng bà làm là cửa hàng gì ??? -->
       </p>
     </section>
     <!-- Search -->

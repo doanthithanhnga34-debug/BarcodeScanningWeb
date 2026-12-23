@@ -48,8 +48,17 @@
           placeholder="ngày/tháng/năm"
           inputmode="numeric"
           class="expiry-input w-full !bg-white !text-black"
+          :autoClear="false"
+          @blur="touched = true"
           required
         />
+        <p
+          v-if="dateIssue"
+          class="text-sm font-bold"
+          :class="dateIssue.block ? 'text-red-500' : 'text-amber-600'"
+        >
+          {{ dateIssue.text }}
+        </p>
         <p
           v-if="remainPercent !== null"
           class="text-sm font-bold"
@@ -95,7 +104,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, watch } from "vue";
 import InputMask from "primevue/inputmask";
 import { saveExpiryToSheet } from "../../services/appScriptService";
 import { useToast } from "primevue/usetoast";
@@ -127,7 +136,25 @@ function validateDate(value) {
 
   return "";
 }
+function checkTyping(value) {
+  const [day = "", month = "", year = ""] = value.replaceAll("_", "").split("/");
 
+  if (day.length === 2 && (Number(day) < 1 || Number(day) > 31))
+    return "Ngày phải từ 01 đến 31";
+
+  if (month.length === 2) {
+    if (Number(month) < 1 || Number(month) > 12) return "Tháng phải từ 01 đến 12";
+
+    const y = year.length === 4 ? Number(year) : 2028;
+    if (Number(day) > new Date(y, Number(month), 0).getDate())
+      return "Ngày này không tồn tại trong tháng";
+  }
+
+  if (year.length >= 2 && !year.startsWith("20"))
+    return "Năm phải bắt đầu bằng 20, ví dụ 2027";
+
+  return "";
+}
 const remainPercent = computed(() => {
   const lifecycle = Number(props.lifecycle);
   if (validateDate(expiryDate.value) || !lifecycle) return null;
@@ -144,12 +171,43 @@ const needStockQty = computed(
   () => remainPercent.value !== null && remainPercent.value < 30
 );
 
+const touched = ref(false);
+const dateIssue = computed(() => {
+  const value = expiryDate.value || "";
+  if (!value) return null;
+
+  const typingError = checkTyping(value);
+  if (typingError) return { block: true, text: typingError };
+
+  const invalid = validateDate(value);
+  if (invalid) return touched.value ? { block: true, text: invalid } : null;
+
+  const [day, month, year] = value.split("/").map(Number);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  if (new Date(year, month - 1, day) < today)
+    return { block: false, text: "Hàng đã HẾT HẠN. Kiểm tra lại ngày trên bao bì!" };
+
+  if (remainPercent.value > 100)
+    return { block: true, text: "HSD dài hơn dòng đời sản phẩm. Có nhập nhầm năm không?" };
+
+  return null;
+});
+
+watch(expiryDate, () => (errorMessage.value = ""));
+
 const selectedBranch = computed(() => sessionStorage.getItem("selectedBranch"));
 
 async function handleSave() {
   const error = validateDate(expiryDate.value);
   if (error) {
     errorMessage.value = error;
+    return;
+  }
+
+  if (dateIssue.value?.block) {
+    errorMessage.value = "Hạn sử dụng chưa đúng, vui lòng sửa lại";
     return;
   }
 
@@ -162,6 +220,8 @@ async function handleSave() {
     errorMessage.value = "The selected branch was not found.";
     return;
   }
+
+  if (dateIssue.value && !confirm(`${dateIssue.value.text}\nVẫn lưu?`)) return;
 
   isSaving.value = true;
   errorMessage.value = "";
